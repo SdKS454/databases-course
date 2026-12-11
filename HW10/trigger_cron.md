@@ -8,7 +8,7 @@
 
 Открыть Query Tool отдельной учебной базы со схемой `nf`. Если схемы нет, выполнить скрипты из [раздела «Как воспроизвести» HW3](../HW3/README.md#как-воспроизвести). Каждый пример запускается после создания его триггерной функции и триггера. Проверки вставляют, изменяют и удаляют строки внутри транзакций с `ROLLBACK`. Определения триггеров остаются в учебной базе, а исходные строки сохраняются.
 
-Для части 3 в PostgreSQL должен быть установлен `pg_cron`. Настройки сервера приведены в начале этой части. Изображения показывают вывод `psql` из фактической проверки.
+Для части 3 в PostgreSQL должен быть установлен `pg_cron`. Настройки сервера приведены в начале этой части.
 
 ## 1. Триггеры
 
@@ -44,8 +44,6 @@ WHERE nickname = 'HW10_Player';
 ROLLBACK;
 ```
 
-![Вставлен никнейм HW10_Player без пробелов](screenshots/01_trim_nickname.png)
-
 ### 1.2. `BEFORE DELETE`, уровень строки, `OLD`
 
 Перед удалением предмета выводим его название и цену из `OLD`. Возврат `OLD` разрешает удаление строки.
@@ -74,8 +72,6 @@ DELETE FROM nf.items WHERE name = 'HW10_Item';
 ROLLBACK;
 ```
 
-![Перед удалением выведены название HW10_Item и цена 450](screenshots/02_item_before_delete.png)
-
 ### 1.3. `AFTER INSERT`, уровень строки, `NEW`
 
 После добавления команды выводим её название из `NEW`. Одна команда `INSERT` добавляет две строки и вызывает два уведомления.
@@ -102,8 +98,6 @@ BEGIN;
 INSERT INTO nf.teams (name) VALUES ('HW10_Team_A'), ('HW10_Team_B');
 ROLLBACK;
 ```
-
-![Два уведомления для INSERT двух команд](screenshots/03_team_after_insert.png)
 
 ### 1.4. `AFTER DELETE`, уровень строки, `OLD`
 
@@ -133,8 +127,6 @@ DELETE FROM nf.gamemodes WHERE mode_name = 'HW10_Mode';
 ROLLBACK;
 ```
 
-![После удаления выведено название режима HW10_Mode](screenshots/04_mode_after_delete.png)
-
 ### 1.5. `BEFORE UPDATE`, уровень оператора
 
 Перед обновлением MMR выводим одно уведомление на команду `UPDATE`. Проверка затрагивает двух игроков.
@@ -162,8 +154,6 @@ UPDATE nf.players SET mmr = mmr + 100
 WHERE nickname IN ('Yatoro', 'Collapse');
 ROLLBACK;
 ```
-
-![Одно уведомление для UPDATE двух строк](screenshots/05_mmr_before_update.png)
 
 ### 1.6. `AFTER INSERT`, уровень оператора
 
@@ -195,8 +185,6 @@ INSERT INTO nf.matches (duration_sec) VALUES (1800), (2400);
 ROLLBACK;
 ```
 
-![Одно уведомление для INSERT двух строк, всего матчей стало шесть](screenshots/06_matches_after_insert.png)
-
 ## 2. Список триггеров
 
 Показываем имена триггеров схемы `nf`, таблицы, операции, время и уровень выполнения.
@@ -207,8 +195,6 @@ SELECT trigger_name, event_object_table, event_manipulation,
 FROM information_schema.triggers
 WHERE trigger_schema = 'nf';
 ```
-
-![Список шести триггеров схемы nf](screenshots/07_triggers.png)
 
 ## 3. Задания pg_cron
 
@@ -230,8 +216,6 @@ SELECT cron.schedule(
 );
 ```
 
-![pg_cron вернул ID задания подсчёта матчей](screenshots/08_cron_match_count.png)
-
 ### 3.2. Вычислить средний MMR игроков
 
 ```sql
@@ -241,8 +225,6 @@ SELECT cron.schedule(
     'SELECT AVG(mmr) FROM nf.players'
 );
 ```
-
-![pg_cron вернул ID задания среднего MMR](screenshots/09_cron_avg_mmr.png)
 
 ### 3.3. Найти максимальную цену предмета
 
@@ -254,16 +236,12 @@ SELECT cron.schedule(
 );
 ```
 
-![pg_cron вернул ID задания максимальной цены предмета](screenshots/10_cron_max_item_cost.png)
-
 ### 3.4. Список заданий
 
 ```sql
 SELECT jobid, jobname, schedule, command
 FROM cron.job;
 ```
-
-![Три зарегистрированных задания pg_cron](screenshots/11_cron_jobs.png)
 
 ### 3.5. История запусков
 
@@ -273,5 +251,3 @@ FROM cron.job;
 SELECT jobid, status, return_message, start_time
 FROM cron.job_run_details;
 ```
-
-![В истории есть успешный запуск каждого из трёх заданий](screenshots/12_cron_runs.png)
