@@ -228,3 +228,66 @@ Execution Time: 0.125 ms
 ```
 
 </details>
+
+## Скриншоты выполнения
+
+### 01_data_preparation
+
+![01_data_preparation](screenshots/01_data_preparation.png)
+
+### 02_no_index_range
+
+![02_no_index_range](screenshots/02_no_index_range.png)
+
+### 03_no_index_equal
+
+![03_no_index_equal](screenshots/03_no_index_equal.png)
+
+### 04_no_index_suffix
+
+![04_no_index_suffix](screenshots/04_no_index_suffix.png)
+
+### 05_no_index_prefix
+
+![05_no_index_prefix](screenshots/05_no_index_prefix.png)
+
+### 06_btree_range
+
+![06_btree_range](screenshots/06_btree_range.png)
+
+### 07_btree_equal
+
+![07_btree_equal](screenshots/07_btree_equal.png)
+
+### 08_btree_suffix
+
+![08_btree_suffix](screenshots/08_btree_suffix.png)
+
+### 09_btree_prefix
+
+![09_btree_prefix](screenshots/09_btree_prefix.png)
+
+### 10_hash_range
+
+![10_hash_range](screenshots/10_hash_range.png)
+
+### 11_hash_equal
+
+![11_hash_equal](screenshots/11_hash_equal.png)
+
+### 12_hash_suffix
+
+![12_hash_suffix](screenshots/12_hash_suffix.png)
+
+### 13_hash_prefix
+
+![13_hash_prefix](screenshots/13_hash_prefix.png)
+
+### 14_single_column_index
+
+![14_single_column_index](screenshots/14_single_column_index.png)
+
+### 15_composite_index
+
+![15_composite_index](screenshots/15_composite_index.png)
+

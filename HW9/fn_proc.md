@@ -480,3 +480,82 @@ NOTICE:  Всего игроков: 5
 DO
 ```
 
+
+## Скриншоты выполнения
+
+### 01_procedure_if_after
+
+![01_procedure_if_after](screenshots/01_procedure_if_after.png)
+
+### 01_procedure_if_before
+
+![01_procedure_if_before](screenshots/01_procedure_if_before.png)
+
+### 01_procedure_if_invalid
+
+![01_procedure_if_invalid](screenshots/01_procedure_if_invalid.png)
+
+### 01_procedure_if_notice
+
+![01_procedure_if_notice](screenshots/01_procedure_if_notice.png)
+
+### 01_procedure_if_rollback
+
+![01_procedure_if_rollback](screenshots/01_procedure_if_rollback.png)
+
+### 02_procedure_while
+
+![02_procedure_while](screenshots/02_procedure_while.png)
+
+### 03_procedure_exception_check
+
+![03_procedure_exception_check](screenshots/03_procedure_exception_check.png)
+
+### 03_procedure_exception_insert
+
+![03_procedure_exception_insert](screenshots/03_procedure_exception_insert.png)
+
+### 03_procedure_exception_notice
+
+![03_procedure_exception_notice](screenshots/03_procedure_exception_notice.png)
+
+### 03_procedure_exception_rollback
+
+![03_procedure_exception_rollback](screenshots/03_procedure_exception_rollback.png)
+
+### 04_procedures_list
+
+![04_procedures_list](screenshots/04_procedures_list.png)
+
+### 05_function_minutes
+
+![05_function_minutes](screenshots/05_function_minutes.png)
+
+### 06_function_kills
+
+![06_function_kills](screenshots/06_function_kills.png)
+
+### 07_function_case
+
+![07_function_case](screenshots/07_function_case.png)
+
+### 08_function_player_count
+
+![08_function_player_count](screenshots/08_function_player_count.png)
+
+### 09_function_item_cost
+
+![09_function_item_cost](screenshots/09_function_item_cost.png)
+
+### 10_function_match_count
+
+![10_function_match_count](screenshots/10_function_match_count.png)
+
+### 11_functions_list
+
+![11_functions_list](screenshots/11_functions_list.png)
+
+### 12_do_raise
+
+![12_do_raise](screenshots/12_do_raise.png)
+

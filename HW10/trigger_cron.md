@@ -251,3 +251,54 @@ FROM cron.job;
 SELECT jobid, status, return_message, start_time
 FROM cron.job_run_details;
 ```
+
+## Скриншоты выполнения
+
+### 01_before_insert
+
+![01_before_insert](screenshots/01_before_insert.png)
+
+### 02_before_delete
+
+![02_before_delete](screenshots/02_before_delete.png)
+
+### 03_after_insert
+
+![03_after_insert](screenshots/03_after_insert.png)
+
+### 04_after_delete
+
+![04_after_delete](screenshots/04_after_delete.png)
+
+### 05_before_update_statement
+
+![05_before_update_statement](screenshots/05_before_update_statement.png)
+
+### 06_after_insert_statement
+
+![06_after_insert_statement](screenshots/06_after_insert_statement.png)
+
+### 07_triggers_list
+
+![07_triggers_list](screenshots/07_triggers_list.png)
+
+### 08_cron_match_count
+
+![08_cron_match_count](screenshots/08_cron_match_count.png)
+
+### 09_cron_avg_mmr
+
+![09_cron_avg_mmr](screenshots/09_cron_avg_mmr.png)
+
+### 10_cron_max_item_cost
+
+![10_cron_max_item_cost](screenshots/10_cron_max_item_cost.png)
+
+### 11_cron_jobs
+
+![11_cron_jobs](screenshots/11_cron_jobs.png)
+
+### 12_cron_history
+
+![12_cron_history](screenshots/12_cron_history.png)
+
